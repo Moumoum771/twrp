@@ -3673,6 +3673,12 @@
 				</actions>
 			</slidervalue>
 
+			<button style="main_button_half_height">
+				<placement x="%center_x%" y="%row21a_y%"/>
+				<text>{@color_theme_btn=Color Theme}</text>
+				<action function="page">settings_theme</action>
+			</button>
+
 			<action>
 				<touch key="home"/>
 				<action function="page">main</action>
@@ -3784,6 +3790,59 @@
 			</action>
 		</page>
 
+		<page name="settings_theme">
+			<template name="page"/>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row3_header_y%"/>
+				<text>{@settings_hdr=Settings}</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%col1_x_header%" y="%row4_header_y%"/>
+				<text>{@color_theme_hdr=Color Theme}</text>
+			</text>
+
+			<template name="tabs_settings"/>
+
+			<fill color="%text_color%">
+				<placement x="%tab5_col3_x%" y="%row_tab_y%" w="%tab5_width%" h="%tab_indicator_height%"/>
+			</fill>
+
+			<listbox>
+				<placement x="%indent%" y="%row3_y%" w="%content_width%" h="%listbox_settings_height%"/>
+				<text>{@select_color_theme=Select Color Theme:}</text>
+				<icon selected="radio_true" unselected="radio_false"/>
+				<data name="tw_color_theme"/>
+				<listitem name="Default (TWRP Blue)">default</listitem>
+				<listitem name="AMOLED Midnight Blue">amoled_blue</listitem>
+				<listitem name="Crimson Red">crimson</listitem>
+				<listitem name="Emerald Green">emerald</listitem>
+				<listitem name="Cyber Violet">violet</listitem>
+				<listitem name="Amber Gold">amber</listitem>
+				<listitem name="Nord Frost">nord</listitem>
+			</listbox>
+
+			<button style="main_button_half_height">
+				<placement x="%center_x%" y="%row21a_y%"/>
+				<text>{@apply_theme_btn=Apply Theme}</text>
+				<actions>
+					<action function="savesettings"/>
+					<action function="reload"/>
+				</actions>
+			</button>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">settings_screen</action>
+			</action>
+		</page>
+
 		<page name="copylog">
 			<template name="page"/>
 
@@ -3877,6 +3936,9 @@
 						<action function="set">tw_crypto_user_id=</action>
 						<action function="page">decrypt_users</action>
 					</actions>
+				</listitem>
+				<listitem name="{@color_theme_btn=Color Theme}">
+					<action function="page">settings_theme</action>
 				</listitem>
 				<listitem name="{@reload_theme_btn=Reload Theme}">
 					<action function="reload"/>

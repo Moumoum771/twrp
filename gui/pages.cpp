@@ -997,6 +997,94 @@ Page* PageSet::FindPage(std::string name)
 	return NULL;
 }
 
+static void ApplyColorTheme()
+{
+	struct ColorThemePreset {
+		const char* name;
+		const char* background_color;
+		const char* accent_color;
+		const char* accent_color_semitransparent;
+		const char* text_color;
+		const char* text_button_color;
+		const char* text_success_color;
+		const char* text_fail_color;
+		const char* highlight_color;
+		const char* caps_highlight_color;
+		const char* highlight;
+		const char* fileselector_linecolor;
+		const char* fileselector_highlight_color;
+	};
+
+	static const ColorThemePreset kColorThemes[] = {
+		{
+			"amoled_blue",
+			"#000000", "#1E88E5", "#1E88E530",
+			"#F5F5F5", "#F5F5F5", "#76FF03", "#FF3D3D",
+			"#0A0A0A80", "#14141480", "#1E88E5",
+			"#2A2A2A", "#2A2A2A"
+		},
+		{
+			"crimson",
+			"#141112", "#D32F2F", "#D32F2F30",
+			"#F5EDED", "#F5EDED", "#76FF03", "#FF5252",
+			"#1C161780", "#261E2080", "#D32F2F",
+			"#4A383B", "#4A383B"
+		},
+		{
+			"emerald",
+			"#0F1612", "#00A86B", "#00A86B30",
+			"#EDF7F2", "#EDF7F2", "#76FF03", "#FF5252",
+			"#141E1880", "#1C292180", "#00A86B",
+			"#344D3F", "#344D3F"
+		},
+		{
+			"violet",
+			"#13111A", "#8E24AA", "#8E24AA30",
+			"#F3EEF7", "#F3EEF7", "#76FF03", "#FF5252",
+			"#1A162480", "#241F3280", "#8E24AA",
+			"#463B5C", "#463B5C"
+		},
+		{
+			"amber",
+			"#171410", "#E68A00", "#E68A0030",
+			"#F7F3EB", "#F7F3EB", "#76FF03", "#FF5252",
+			"#1F1B1580", "#2B251D80", "#E68A00",
+			"#524636", "#524636"
+		},
+		{
+			"nord",
+			"#2E3440", "#5E81AC", "#5E81AC30",
+			"#ECEFF4", "#ECEFF4", "#A3BE8C", "#BF616A",
+			"#2E344080", "#3B425280", "#5E81AC",
+			"#4C566A", "#4C566A"
+		}
+	};
+
+	std::string theme = DataManager::GetStrValue("tw_color_theme");
+	if (theme.empty() || theme == "default")
+		return;
+
+	for (size_t i = 0; i < sizeof(kColorThemes) / sizeof(kColorThemes[0]); ++i) {
+		if (theme == kColorThemes[i].name) {
+			const ColorThemePreset& p = kColorThemes[i];
+			DataManager::SetValue("background_color", p.background_color);
+			DataManager::SetValue("accent_color", p.accent_color);
+			DataManager::SetValue("accent_color_semitransparent", p.accent_color_semitransparent);
+			DataManager::SetValue("text_color", p.text_color);
+			DataManager::SetValue("text_button_color", p.text_button_color);
+			DataManager::SetValue("text_success_color", p.text_success_color);
+			DataManager::SetValue("text_fail_color", p.text_fail_color);
+			DataManager::SetValue("highlight_color", p.highlight_color);
+			DataManager::SetValue("caps_highlight_color", p.caps_highlight_color);
+			DataManager::SetValue("highlight", p.highlight);
+			DataManager::SetValue("fileselector_linecolor", p.fileselector_linecolor);
+			DataManager::SetValue("fileselector_highlight_color", p.fileselector_highlight_color);
+			LOGINFO("Applied color theme: %s\n", p.name);
+			return;
+		}
+	}
+}
+
 int PageSet::LoadVariables(xml_node<>* vars)
 {
 	xml_node<>* child;
@@ -1062,6 +1150,7 @@ int PageSet::LoadVariables(xml_node<>* vars)
 
 		child = child->next_sibling("variable");
 	}
+	ApplyColorTheme();
 	return 0;
 }
 

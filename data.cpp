@@ -937,6 +937,7 @@ void DataManager::SetDefaultValues()
 	mPersist.SetValue("tw_never_show_system_ro_page", "0");
 	mPersist.SetValue("tw_language", EXPAND(TW_DEFAULT_LANGUAGE));
 	LOGINFO("LANG: %s\n", EXPAND(TW_DEFAULT_LANGUAGE));
+	mPersist.SetValue("tw_color_theme", "default");
 
 	mData.SetValue("tw_has_adopted_storage", "0");
 
